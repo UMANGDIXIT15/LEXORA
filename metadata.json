@@ -1,0 +1,6 @@
+{
+  "name": "LEXORA",
+  "description": "Find the right book for the way you learn. An intelligent AI-powered academic book recommendation platform tailored to university syllabi, learning goals, and experience level.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

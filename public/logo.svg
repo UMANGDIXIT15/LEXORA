@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Background deep radial aura -->
+    <radialGradient id="bg-aura" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#180e38" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#0d0724" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#060412"/>
+    </radialGradient>
+
+    <!-- Neon border gradient -->
+    <linearGradient id="neon-stroke-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9333ea"/>
+      <stop offset="35%" stop-color="#a855f7"/>
+      <stop offset="70%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+
+    <!-- Neon glow filter -->
+    <filter id="outer-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14" result="b1"/>
+      <feGaussianBlur stdDeviation="5" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="star-bloom" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Metallic silver-lilac gradient for letter L and Wordmark -->
+    <linearGradient id="metallic-lilac" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="20%" stop-color="#f3e8ff"/>
+      <stop offset="55%" stop-color="#c084fc"/>
+      <stop offset="85%" stop-color="#9333ea"/>
+      <stop offset="100%" stop-color="#581c87"/>
+    </linearGradient>
+
+    <!-- Page Gradients -->
+    <linearGradient id="left-top-page" x1="100%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#2e1065"/>
+      <stop offset="35%" stop-color="#6b21a8"/>
+      <stop offset="75%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#f5d0fe"/>
+    </linearGradient>
+
+    <linearGradient id="right-top-page" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2e1065"/>
+      <stop offset="35%" stop-color="#6b21a8"/>
+      <stop offset="75%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#f5d0fe"/>
+    </linearGradient>
+
+    <linearGradient id="mid-left-page" x1="100%" y1="50%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#1e0b36"/>
+      <stop offset="60%" stop-color="#7e22ce"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+
+    <linearGradient id="mid-right-page" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#1e0b36"/>
+      <stop offset="60%" stop-color="#7e22ce"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Solid base canvas -->
+  <rect width="1024" height="1024" fill="#050410"/>
+
+  <!-- Outer Neon Rounded Shield Box -->
+  <!-- Ambient outer glow behind frame -->
+  <rect x="54" y="54" width="916" height="916" rx="195" ry="195" fill="none" stroke="#8b5cf6" stroke-width="16" stroke-opacity="0.35" filter="url(#outer-glow)"/>
+  <!-- Main dark badge fill -->
+  <rect x="54" y="54" width="916" height="916" rx="195" ry="195" fill="url(#bg-aura)"/>
+  <!-- Crisp luminous border stroke -->
+  <rect x="54" y="54" width="916" height="916" rx="195" ry="195" fill="none" stroke="url(#neon-stroke-grad)" stroke-width="7.5"/>
+  <!-- Inner rim subtle reflection line -->
+  <rect x="59" y="59" width="906" height="906" rx="190" ry="190" fill="none" stroke="#e9d5ff" stroke-width="1.5" stroke-opacity="0.3"/>
+
+  <!-- ================= BOOK AND PAGES ================= -->
+  <g id="open-book">
+    <!-- Underglow for book -->
+    <ellipse cx="512" cy="520" rx="280" ry="120" fill="#7e22ce" fill-opacity="0.22" filter="url(#outer-glow)"/>
+
+    <!-- Bottom Page Layers Left & Right -->
+    <path d="M512 604 C430 598 320 582 198 566 C220 544 285 530 380 525 C430 522 485 532 512 550 Z" fill="#1c0a32" stroke="#6b21a8" stroke-width="1.5"/>
+    <path d="M512 604 C594 598 704 582 826 566 C804 544 739 530 644 525 C594 522 539 532 512 550 Z" fill="#1c0a32" stroke="#6b21a8" stroke-width="1.5"/>
+
+    <!-- Middle Page Layers Left & Right -->
+    <path d="M512 590 C420 580 300 556 206 528 C240 498 320 478 420 470 C465 468 495 478 512 505 Z" fill="url(#mid-left-page)" stroke="#9333ea" stroke-width="2"/>
+    <path d="M512 590 C604 580 724 556 818 528 C784 498 704 478 604 470 C559 468 529 478 512 505 Z" fill="url(#mid-right-page)" stroke="#9333ea" stroke-width="2"/>
+
+    <!-- Top Main Curved Left Page -->
+    <path d="M512 575 C410 560 280 525 238 438 C280 425 365 435 445 472 C480 488 502 510 512 535 Z" fill="#3b0764"/>
+    <path d="M512 570 C410 555 295 515 240 435 C275 422 360 430 445 465 C485 482 505 505 512 528 Z" fill="url(#left-top-page)"/>
+    <!-- Left page top highlight crest -->
+    <path d="M240 435 C310 428 410 452 512 528" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" filter="url(#star-bloom)"/>
+    <path d="M240 435 C310 428 410 452 512 528" fill="none" stroke="#fae8ff" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Top Main Curved Right Page -->
+    <path d="M512 575 C614 560 744 525 786 438 C744 425 659 435 579 472 C544 488 522 510 512 535 Z" fill="#3b0764"/>
+    <path d="M512 570 C614 555 729 515 784 435 C749 422 664 430 579 465 C539 482 519 505 512 528 Z" fill="url(#right-top-page)"/>
+    <!-- Right page top highlight crest -->
+    <path d="M784 435 C714 428 614 452 512 528" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" filter="url(#star-bloom)"/>
+    <path d="M784 435 C714 428 614 452 512 528" fill="none" stroke="#fae8ff" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Central V-Spine -->
+    <path d="M512 430 L512 605" stroke="#060310" stroke-width="9" stroke-linecap="round"/>
+    <path d="M512 430 L512 605" stroke="#8b5cf6" stroke-width="2" stroke-opacity="0.6"/>
+  </g>
+
+  <!-- ================= CAPITAL SERIF 'L' ================= -->
+  <g id="capital-serif-L" filter="drop-shadow(0 0 20px rgba(168,85,247,0.45))">
+    <path d="
+      M352 216 
+      L508 216 
+      L508 248 
+      C472 248 464 256 464 288 
+      L464 420 
+      C464 438 480 448 506 450 
+      C548 452 590 428 622 374 
+      L634 384 
+      C610 446 560 480 472 480 
+      C414 480 392 458 392 410 
+      L392 288 
+      C392 256 384 248 352 248 
+      Z
+    " fill="url(#metallic-lilac)"/>
+  </g>
+
+  <!-- ================= SPARKLE STAR (TOP RIGHT OF 'L') ================= -->
+  <g transform="translate(604, 216)" filter="url(#star-bloom)">
+    <circle cx="0" cy="0" r="30" fill="#a855f7" fill-opacity="0.4" filter="url(#outer-glow)"/>
+    <path d="M0 -56 Q1 -8 40 0 Q1 8 0 56 Q-1 8 -40 0 Q-1 -8 0 -56 Z" fill="#ffffff"/>
+    <path d="M0 -42 Q1 -6 28 0 Q1 6 0 42 Q-1 6 -28 0 Q-1 -6 0 -42 Z" fill="#f5d0fe"/>
+    <circle cx="0" cy="0" r="6.5" fill="#ffffff"/>
+  </g>
+
+  <!-- ================= FLOATING ISOMETRIC PIXEL CUBES ================= -->
+  <!-- Cube 1 (Upper Right) -->
+  <g transform="translate(672, 266)">
+    <polygon points="0,-18 20,-8 0,2 -20,-8" fill="#f3e8ff"/>
+    <polygon points="-20,-8 0,2 0,22 -20,12" fill="#a855f7"/>
+    <polygon points="0,2 20,-8 20,12 0,22" fill="#6b21a8"/>
+  </g>
+  <!-- Cube 2 (Middle Left) -->
+  <g transform="translate(628, 324)">
+    <polygon points="0,-18 20,-8 0,2 -20,-8" fill="#e9d5ff"/>
+    <polygon points="-20,-8 0,2 0,22 -20,12" fill="#9333ea"/>
+    <polygon points="0,2 20,-8 20,12 0,22" fill="#581c87"/>
+  </g>
+  <!-- Cube 3 (Lower Right) -->
+  <g transform="translate(674, 350) scale(0.68)">
+    <polygon points="0,-18 20,-8 0,2 -20,-8" fill="#f3e8ff"/>
+    <polygon points="-20,-8 0,2 0,22 -20,12" fill="#a855f7"/>
+    <polygon points="0,2 20,-8 20,12 0,22" fill="#6b21a8"/>
+  </g>
+  <!-- Cube 4 (Accent Micro) -->
+  <g transform="translate(644, 370) scale(0.44)">
+    <polygon points="0,-18 20,-8 0,2 -20,-8" fill="#ffffff"/>
+    <polygon points="-20,-8 0,2 0,22 -20,12" fill="#c084fc"/>
+    <polygon points="0,2 20,-8 20,12 0,22" fill="#7e22ce"/>
+  </g>
+
+  <!-- ================= WORDMARK 'LEXORA' ================= -->
+  <g id="wordmark-lexora" fill="url(#metallic-lilac)" filter="drop-shadow(0 0 12px rgba(192,132,252,0.35))">
+    <!-- Letter L: x=148 -->
+    <path d="M148 646 L220 646 L220 658 C202 658 196 663 196 678 L196 728 C196 736 204 740 216 741 L246 741 C260 741 270 733 275 713 L284 713 L280 746 L148 746 L148 734 C166 734 172 729 172 714 L172 678 C172 663 166 658 148 658 Z"/>
+
+    <!-- Letter E: x=280 -->
+    <path d="M282 646 L374 646 L374 674 L364 674 C359 661 350 658 334 658 L310 658 L310 688 L330 688 C344 688 350 684 352 672 L361 672 L361 714 L352 714 C350 702 344 698 330 698 L310 698 L310 734 L338 734 C356 734 366 730 372 714 L382 714 L376 746 L282 746 L282 734 C300 734 306 729 306 714 L306 678 C306 663 300 658 282 658 Z"/>
+
+    <!-- Letter X: centered around 425 -->
+    <path d="M382 646 L432 646 L432 658 C420 658 414 662 420 673 L452 718 L484 673 C490 662 484 658 472 658 L472 646 L524 646 L524 658 C508 658 500 663 492 674 L456 722 L500 780 C508 790 516 794 532 794 L532 806 L478 806 L478 794 C490 794 495 789 488 778 L452 730 L414 778 C407 789 412 794 424 794 L424 806 L376 806 L376 794 C392 794 400 789 408 778 L448 726 L404 674 C396 663 388 658 382 658 Z" transform="translate(26, -60)"/>
+
+    <!-- Letter O: with central 4-pointed diamond sparkle star -->
+    <g transform="translate(562, 696)">
+      <!-- Outer Oval -->
+      <path d="M0 -54 C34 -54 56 -33 56 0 C56 33 34 54 0 54 C-34 54 -56 33 -56 0 C-56 -33 -34 -54 0 -54 Z M0 -43 C-21 -43 -33 -27 -33 0 C-33 27 -21 43 0 43 C21 43 33 27 33 0 C33 -27 21 -43 0 -43 Z" fill="url(#metallic-lilac)"/>
+      <!-- Glowing Inner Diamond Star -->
+      <path d="M0 -24 Q1 -3 18 0 Q1 3 0 24 Q-1 3 -18 0 Q-1 -3 0 -24 Z" fill="#ffffff" filter="url(#star-bloom)"/>
+    </g>
+
+    <!-- Letter R: x=658 -->
+    <path d="M642 646 L710 646 C738 646 756 660 756 682 C756 700 742 713 724 716 C738 722 748 736 755 756 C760 770 766 784 776 790 L776 794 L738 794 C728 788 722 774 716 756 C710 738 702 732 686 732 L670 732 L670 774 C670 788 676 793 694 794 L694 806 L626 806 L626 794 C644 793 650 788 650 774 L650 678 C650 663 644 658 626 658 L626 646 Z M670 658 L670 720 L700 720 C720 720 732 710 732 689 C732 668 720 658 700 658 Z" transform="translate(18, -60)"/>
+
+    <!-- Letter A: x=826 -->
+    <path d="M780 746 L740 646 L730 646 L684 746 L674 746 L674 734 C686 734 694 728 700 714 L726 656 L714 656 L714 646 L758 646 L758 656 L748 656 L772 714 C778 728 786 734 798 734 L798 746 Z M708 700 L750 700 L750 688 L708 688 Z" transform="translate(48, 0)"/>
+  </g>
+
+  <!-- ================= TAGLINE ================= -->
+  <g transform="translate(512, 804)">
+    <text x="0" y="0" text-anchor="middle" font-family="'Liberation Sans', 'DejaVu Sans', sans-serif" font-size="35" font-weight="400" fill="#c4b5fd" letter-spacing="0.04em">
+      Find the right book for the way you learn.
+    </text>
+  </g>
+</svg>
